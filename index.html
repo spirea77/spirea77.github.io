@@ -272,14 +272,15 @@ async function draw() {
 let file = null;
 async function card() {
   if (!ready()) return;
-  $('pic').disabled = true;
+  $('pic').disabled = true; const slow = setTimeout(() => say('그림을 만들고 있어요.'), 300);
   try {
     const c = await draw(), url = c.toDataURL('image/png'); $('cardimg').src = url;
-    const blob = await new Promise(r => c.toBlob(r, 'image/png')); file = new File([blob], '꺼내쓰는편지.png', { type: 'image/png' });
+    // toBlob은 브라우저가 한가할 때까지 미뤄서 2초쯤 늦습니다. 이미 만든 그림에서 바로 파일을 만듭니다
+    file = new File([Uint8Array.from(atob(url.split(',')[1]), x => x.charCodeAt(0))], '꺼내쓰는편지.png', { type: 'image/png' });
     $('cardsend').hidden = PREVIEW || !navigator.canShare?.({ files: [file] }); $('cardsave').hidden = PREVIEW; $('cardsave').href = url; $('cardsave').download = '꺼내쓰는편지.png';
     $('cardsay').textContent = matchMedia('(pointer:coarse)').matches ? '그림을 길게 누르면 저장할 수 있어요.' : '그림을 오른쪽 단추로 눌러 복사하거나 저장할 수 있어요.';
-    $('card').showModal();
-  } catch { say('그림을 만들지 못했어요. 글 복사하기를 써 주세요.'); }
+    clearTimeout(slow); say(''); $('card').showModal();
+  } catch { clearTimeout(slow); say('그림을 만들지 못했어요. 글 복사하기를 써 주세요.'); }
   $('pic').disabled = false;
 }
 
