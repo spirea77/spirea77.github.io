@@ -1,0 +1,4 @@
+dodam.woff2 는 KCC도담도담체에서 웹에 필요한 글자만 추린 파일입니다.
+원본: KCC도담도담체, 한국저작권위원회 (디자인 타입포디자인그룹 타이포디자인연구소)
+받은 곳과 조건: 공유마당 https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13209184&menuNo=200023 에 OFL(SIL Open Font License)로 표시됨 (2026-12-26 확인)
+이 파일도 같은 조건(OFL 1.1, https://openfontlicense.org)을 따릅니다. 글꼴 파일만 따로 팔 수 없습니다.
